@@ -8,9 +8,6 @@ import { cn } from "@/shared/utils/cn"
 
 import { FormSignUp } from "../form-sign-up"
 
-// TODO: Error when used light theme
-// TODO: Adaptive for mobile
-
 type Props = {
   className?: string
 }
@@ -21,8 +18,8 @@ export const CardSignUp = async ({ className }: Props) => {
   return (
     <section className={cn("space-y-6", className)}>
       <hgroup>
-        <h1 className="t-h1">{t("title")}</h1>
-        <p className="t-p-sm mt-1">{t("subtitle")}</p>
+        <h1 className="u-h1">{t("title")}</h1>
+        <p className="mt-1 u-p-sm">{t("subtitle")}</p>
       </hgroup>
 
       <ButtonOauth
@@ -34,12 +31,12 @@ export const CardSignUp = async ({ className }: Props) => {
 
       <FormSignUp />
 
-      <p className="t-p-sm text-center">
+      <p className="text-center u-p-sm">
         {t("haveAccount")}{" "}
         <Link
           href={Routes.SignIn}
           variant="wrapper"
-          className="t-a hover:underline"
+          className="u-a hover:underline"
         >
           {t("signinLink")}
         </Link>

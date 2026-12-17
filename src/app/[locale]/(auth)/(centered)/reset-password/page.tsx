@@ -1,6 +1,6 @@
-import type { ComponentProps } from "react"
 import type { Metadata } from "next"
 import { getTranslations } from "next-intl/server"
+import type { ComponentProps } from "react"
 
 import { CardResetPassword } from "@/domain/auth/components/card-reset-password"
 import { redirectIfSessionExist } from "@/infrastructure/auth/utils"

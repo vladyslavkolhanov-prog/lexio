@@ -2,8 +2,8 @@
 
 import { useTranslations } from "next-intl"
 
-import type { ForgotPasswordInputSchema } from "@/infrastructure/db/types"
-import { getForgotPasswordInputSchema } from "@/infrastructure/db/validation/auth"
+import type { ForgotPasswordInsertSchema } from "@/infrastructure/db/types"
+import { getForgotPasswordInsertSchema } from "@/infrastructure/db/validation/auth"
 import { Form } from "@/shared/components/ui/form"
 import { ErrorAlert } from "@/shared/components/widgets/error-alert"
 import { FieldInputController } from "@/shared/components/widgets/field-input-controller"
@@ -22,7 +22,7 @@ type Props = {
 export const FormForgotPassword = ({ className }: Props) => {
   const { form, actionErrorState, formAction, isPending } = useFormWithAction({
     action: actions.forgotPassword,
-    getSchemaFn: getForgotPasswordInputSchema,
+    getSchemaFn: getForgotPasswordInsertSchema,
     defaultValues: { email: "" },
     persistKey: PersistKeys.FormForgotPassword,
     persistFields: ["email"],
@@ -43,7 +43,7 @@ export const FormForgotPassword = ({ className }: Props) => {
         action={formAction}
         className={cn("space-y-6 text-left", className)}
       >
-        <FieldInputController<ForgotPasswordInputSchema>
+        <FieldInputController<ForgotPasswordInsertSchema>
           name="email"
           label={t("labelEmail")}
           inputProps={{

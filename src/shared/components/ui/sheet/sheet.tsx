@@ -1,8 +1,8 @@
 /* eslint-disable react/boolean-prop-naming */
 "use client"
 
-import type * as React from "react"
 import { Dialog as SheetPrimitive } from "@base-ui/react/dialog"
+import type * as React from "react"
 
 import { Button } from "@/shared/components/ui/button"
 import { XIcon } from "@/shared/icons"

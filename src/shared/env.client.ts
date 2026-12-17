@@ -10,7 +10,7 @@ export const envClientSchema = z
       .default("development"),
     APP_NAME: zStringRequired(),
     APP_DESCRIPTION: zStringRequired(),
-    BASE_URL: z.url().trim().min(1),
+    BASE_URL: z.url().trim(),
   })
   .transform((env) => ({
     ...env,

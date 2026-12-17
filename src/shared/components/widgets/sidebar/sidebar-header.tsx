@@ -11,7 +11,7 @@ export const SidebarHeader = ({ className, isCollapsed }: Props) => {
   return (
     <SidebarHeaderPrimitive
       className={cn(
-        "flex-center h-14 border-b border-sidebar-border",
+        "u-flex-center h-14 border-b border-sidebar-border",
         className
       )}
     >

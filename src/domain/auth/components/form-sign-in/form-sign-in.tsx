@@ -1,10 +1,11 @@
 "use client"
 
 import { useEffect } from "react"
+
 import { useTranslations } from "next-intl"
 
-import type { SignInInputSchema } from "@/infrastructure/db/types"
-import { getSignInInputSchema } from "@/infrastructure/db/validation/auth"
+import type { SignInInsertSchema } from "@/infrastructure/db/types"
+import { getSignInInsertSchema } from "@/infrastructure/db/validation/auth"
 import { Form } from "@/shared/components/ui/form"
 import { Link } from "@/shared/components/ui/link"
 import { ErrorAlert } from "@/shared/components/widgets/error-alert"
@@ -26,7 +27,7 @@ export const FormSignIn = ({ className, email }: Props) => {
   const t = useTranslations("formSignIn")
   const { form, actionErrorState, formAction, isPending } = useFormWithAction({
     action: actions.signIn,
-    getSchemaFn: getSignInInputSchema,
+    getSchemaFn: getSignInInsertSchema,
     defaultValues: { email: "", password: "", rememberMe: false },
     persistKey: PersistKeys.FormSignIn,
     persistFields: ["email", "rememberMe"],
@@ -52,7 +53,7 @@ export const FormSignIn = ({ className, email }: Props) => {
         action={formAction}
         className={cn("grid gap-y-7 md:gap-x-6 lg:gap-x-12", className)}
       >
-        <FieldInputController<SignInInputSchema>
+        <FieldInputController<SignInInsertSchema>
           name="email"
           label={t("email")}
           inputProps={{
@@ -62,7 +63,7 @@ export const FormSignIn = ({ className, email }: Props) => {
           }}
         />
 
-        <FieldInputController<SignInInputSchema>
+        <FieldInputController<SignInInsertSchema>
           name="password"
           label={t("password")}
           inputProps={{
@@ -73,7 +74,7 @@ export const FormSignIn = ({ className, email }: Props) => {
         />
 
         <div className="flex justify-between">
-          <FieldCheckboxController<SignInInputSchema>
+          <FieldCheckboxController<SignInInsertSchema>
             name="rememberMe"
             label={t("rememberMe")}
           />

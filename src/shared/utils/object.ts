@@ -8,5 +8,5 @@ export function objectEntries<T extends PlainObject>(
 }
 
 export function objectKeys<T extends PlainObject>(obj: T): (keyof T)[] {
-  return Object.keys(obj) as (keyof T)[]
+  return Object.keys(obj)
 }

@@ -1,5 +1,5 @@
-import type React from "react"
 import { getTranslations } from "next-intl/server"
+import type React from "react"
 
 import { Link } from "@/shared/components/ui/link"
 import { ButtonReturnBack } from "@/shared/components/widgets/button-return-back"
@@ -83,7 +83,7 @@ export const CheckEmailLayout = async ({
             href="https://mail.google.com"
             target="_blank"
             variant="link"
-            className="flex-center ml-auto inline-flex w-fit text-primary"
+            className="ml-auto u-flex-center inline-flex w-fit text-primary"
           >
             {t("openPost")}
             <ExternalLinkIcon className="inline-block size-4" />

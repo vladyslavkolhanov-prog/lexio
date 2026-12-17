@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect } from "react"
+
 import Cookies from "js-cookie"
 
 import { useRouter } from "@/infrastructure/i18n/navigation"

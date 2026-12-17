@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react"
+import { useEffect } from "react"
+
 import type {
   FieldValues,
   GlobalError,
@@ -6,50 +7,61 @@ import type {
   UseFormReturn,
 } from "react-hook-form"
 
-import type { PlainObject, ServerError } from "@/shared/types/global"
+import type { ServerError } from "@/shared/types/global"
 
-function isValidPath<T extends FieldValues>(path: string): path is Path<T> {
-  return true
-}
-
-export const useHandleFormError = <TFieldValues extends FieldValues>(
-  form: UseFormReturn<TFieldValues>,
+export const useHandleFormError = <
+  TFieldValues extends FieldValues,
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  TContext = any,
+  TTransformedValues extends FieldValues | undefined = undefined,
+>(
+  form: UseFormReturn<TFieldValues, TContext, TTransformedValues>,
   serverError: ServerError | null
 ) => {
-  const [error, setError] = useState<GlobalError | undefined>()
-  const [description, setDescription] =
-    useState<PlainObject<string | string[]>>()
+  const { setError } = form
+
+  const isRootPathError = !!serverError?.details?.paths?.includes("root")
+
+  const shouldShowError = !!(
+    serverError?.details &&
+    (isRootPathError || serverError.details.fieldErrors)
+  )
+
+  const error: GlobalError | undefined = shouldShowError
+    ? { type: "server", message: serverError.message }
+    : undefined
+
+  const description = isRootPathError
+    ? undefined
+    : serverError?.details?.fieldErrors
 
   useEffect(() => {
-    if (!serverError) {
-      setError(undefined)
-      setDescription(undefined)
-      return
-    }
+    if (!serverError?.details) return
 
-    if (!serverError.details) return
+    const { paths, fieldErrors } = serverError.details
+    const { message } = serverError
 
-    const { details, message } = serverError
-
-    if (details.paths) {
-      if (details.paths.includes("root")) {
-        form.setError("root", { message })
-        setError(form.formState.errors.root)
+    if (paths) {
+      if (paths.includes("root")) {
+        setError("root", { type: "server", message })
         return
       }
 
-      details.paths.forEach((path, i) => {
-        if (isValidPath<TFieldValues>(path)) {
-          form.setError(path, { message }, { shouldFocus: !i })
-        }
+      paths.forEach((path, i) => {
+        setError(
+          path as Path<TFieldValues>,
+          { type: "server", message },
+          {
+            shouldFocus: !i,
+          }
+        )
       })
     }
 
-    if (details.fieldErrors) {
-      form.setError("root", { message })
-      setDescription(details.fieldErrors)
+    if (fieldErrors) {
+      setError("root", { type: "server", message })
     }
-  }, [serverError, form])
+  }, [serverError, setError])
 
   return { error: { error, description } }
 }

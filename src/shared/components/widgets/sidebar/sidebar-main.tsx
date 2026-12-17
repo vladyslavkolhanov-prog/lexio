@@ -40,7 +40,7 @@ export const SidebarMain = ({ className, t, items, isCollapsed }: Props) => {
                     tooltip={t(item.title)}
                     className={cn(
                       "cursor-pointer",
-                      isCollapsed && "flex-center"
+                      isCollapsed && "u-flex-center"
                     )}
                   >
                     <item.icon className="size-7!" />

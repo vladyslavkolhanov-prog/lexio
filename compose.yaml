@@ -1,7 +1,7 @@
 services:
   postgres:
-    image: postgres:18-alpine
-    container_name: postgres_lexio
+    image: postgres:19-alpine
+    container_name: pg_lexio_dev
     environment:
       POSTGRES_USER: ${DB_USER}
       POSTGRES_PASSWORD: ${DB_PASSWORD}
@@ -9,9 +9,9 @@ services:
     ports:
       - "${DB_PORT}:5432"
     volumes:
-      - pg_local_data:/var/lib/postgresql/data
+      - pg_lexio_dev_data:/var/lib/postgresql
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres_user -d postgres_db"]
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_NAME}"]
       interval: 5s
       timeout: 5s
       retries: 5
@@ -19,4 +19,4 @@ services:
     restart: unless-stopped
 
 volumes:
-  pg_local_data:
+  pg_lexio_dev_data:

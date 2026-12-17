@@ -1,5 +1,5 @@
-import { useFormStatus } from "react-dom"
 import { useTranslations } from "next-intl"
+import { useFormStatus } from "react-dom"
 
 import { Button } from "@/shared/components/ui/button"
 import { Spinner } from "@/shared/components/ui/spinner"

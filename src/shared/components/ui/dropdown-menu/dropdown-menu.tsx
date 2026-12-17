@@ -1,8 +1,8 @@
 /* eslint-disable react/boolean-prop-naming */
 "use client"
 
-import type * as React from "react"
 import { Menu as MenuPrimitive } from "@base-ui/react/menu"
+import type * as React from "react"
 
 import { CheckIcon, ChevronRightIcon } from "@/shared/icons"
 import { cn } from "@/shared/utils/cn"

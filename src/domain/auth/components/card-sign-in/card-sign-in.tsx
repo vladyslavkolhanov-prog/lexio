@@ -19,8 +19,8 @@ export const CardSignIn = async ({ className, email }: Props) => {
   return (
     <section className={cn("space-y-6", className)}>
       <hgroup>
-        <h1 className="t-h1">{t("title")}</h1>
-        <p className="t-p-sm mt-1">{t("subtitle")}</p>
+        <h1 className="u-h1">{t("title")}</h1>
+        <p className="mt-1 u-p-sm">{t("subtitle")}</p>
       </hgroup>
 
       <ButtonOauth
@@ -32,12 +32,12 @@ export const CardSignIn = async ({ className, email }: Props) => {
 
       <FormSignIn email={email} />
 
-      <p className="t-p-sm text-center">
+      <p className="text-center u-p-sm">
         {t("haveAccount")}{" "}
         <Link
           href={Routes.SignUp}
           variant="wrapper"
-          className="t-a hover:underline"
+          className="u-a hover:underline"
         >
           {t("signupLink")}
         </Link>

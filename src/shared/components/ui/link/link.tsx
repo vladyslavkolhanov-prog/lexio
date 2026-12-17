@@ -1,7 +1,7 @@
 "use client"
 
-import type { ComponentProps, ReactNode } from "react"
 import type { VariantProps } from "class-variance-authority"
+import type { ComponentProps, ReactNode } from "react"
 
 import { Link as LinkI18n } from "@/infrastructure/i18n/navigation"
 import { buttonVariants } from "@/shared/components/ui/button"

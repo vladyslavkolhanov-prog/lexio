@@ -1,14 +1,11 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { useActionState } from "react"
-import {
-  type DefaultValues,
-  type FieldValues,
-  useForm,
-  type UseFormProps,
-} from "react-hook-form"
+
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useTranslations } from "next-intl"
+import { type DefaultValues, useForm, type UseFormProps } from "react-hook-form"
 import type z from "zod"
+import type { $ZodType } from "zod/v4/core"
 
 import { type PersistKeys } from "@/shared/constants"
 import type { ActionResponse, FormAction } from "@/shared/types/global"
@@ -17,13 +14,6 @@ import { type TFunction } from "@/shared/types/i18n"
 import { useFormPersistence } from "./_internals/use-form-persistence"
 import { useHandleFormError } from "./_internals/use-handle-form-error"
 
-type PersistDisabled = {
-  persistKey?: undefined
-  persistFields?: never
-  persistDebounceMs?: never
-  persistTimeToLive?: never
-}
-
 type PersistEnabled<TValues> = {
   persistKey: PersistKeys
   persistFields?: (keyof TValues)[]
@@ -31,20 +21,30 @@ type PersistEnabled<TValues> = {
   persistTimeToLive?: number
 }
 
+type PersistDisabled = {
+  persistKey?: undefined
+  persistFields?: never
+  persistDebounceMs?: never
+  persistTimeToLive?: never
+}
+
 type Options<
-  TValues extends FieldValues,
+  TSchema extends $ZodType<any, any>,
   TAction extends FormAction<ActionResponse<unknown>>,
 > = {
   action: TAction
-  getSchemaFn: (t: TFunction<"validation">) => z.ZodType<TValues, any, any>
-  defaultValues: DefaultValues<TValues>
-  disableIfPending?: UseFormProps<TValues>["disabled"]
+  getSchemaFn: (t: TFunction<"validation">) => TSchema
+  defaultValues: DefaultValues<NoInfer<z.input<TSchema>>>
+  disableIfPending?: UseFormProps<z.input<TSchema>>["disabled"]
   initActionStateData?: Awaited<ReturnType<TAction>>["data"]
-} & (PersistDisabled | PersistEnabled<TValues>) &
-  Omit<UseFormProps<TValues>, "resolver" | "disabled" | "defaultValues">
+} & (PersistDisabled | PersistEnabled<NoInfer<z.input<TSchema>>>) &
+  Omit<
+    UseFormProps<z.input<TSchema>, any, z.output<TSchema>>,
+    "resolver" | "disabled" | "defaultValues"
+  >
 
 export const useFormWithAction = <
-  TValues extends FieldValues,
+  TSchema extends $ZodType<any, any>,
   TAction extends FormAction<ActionResponse<unknown>>,
   TActionData = Awaited<ReturnType<TAction>>["data"],
 >({
@@ -58,7 +58,7 @@ export const useFormWithAction = <
   persistDebounceMs,
   persistTimeToLive,
   ...formHookProps
-}: Options<TValues, TAction>) => {
+}: Options<TSchema, TAction>) => {
   const [actionState, formAction, isPending] = useActionState(action, {
     status: "init",
     error: null,
@@ -67,14 +67,15 @@ export const useFormWithAction = <
 
   const t = useTranslations("validation")
 
-  const form = useForm<TValues>({
+  const form = useForm<z.input<TSchema>, any, z.output<TSchema>>({
     resolver: zodResolver(getSchemaFn(t)),
     disabled: disableIfPending ? isPending : undefined,
-    defaultValues: defaultValues,
+    defaultValues,
     ...formHookProps,
   })
 
   const { error } = useHandleFormError(form, actionState.error)
+
   useFormPersistence({
     form,
     persistKey,

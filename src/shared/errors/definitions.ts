@@ -14,11 +14,16 @@ export const BusinessErrorCodes = new Set([
 
 export type BusinessErrorCodes = ValueOfSet<typeof BusinessErrorCodes>
 
-export const AppErrorCodes = new Set(["DETECT_BOT", "TOKEN_NOT_EXIST"] as const)
+export const AppErrorCodes = new Set([
+  "DETECT_BOT",
+  "TOKEN_NOT_EXIST",
+  "EMAIL_TEMPLATE_NOT_FOUND",
+] as const)
 
 export type AppErrorCodes = ValueOfSet<typeof AppErrorCodes>
 
 export const AppErrorMessages: Record<AppErrorCodes, string> = {
   DETECT_BOT: "[Arcjet] Block: Bot detected.",
   TOKEN_NOT_EXIST: "[ResetPassword] Error: Token missing from payload.",
+  EMAIL_TEMPLATE_NOT_FOUND: "[Email] Error: Email template not found.",
 } as const

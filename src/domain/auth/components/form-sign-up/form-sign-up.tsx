@@ -2,8 +2,8 @@
 
 import { useTranslations } from "next-intl"
 
-import type { SignUpInputSchema } from "@/infrastructure/db/types"
-import { getSignUpInputSchema } from "@/infrastructure/db/validation/auth"
+import type { SignUpInsertSchema } from "@/infrastructure/db/types"
+import { getSignUpInsertSchema } from "@/infrastructure/db/validation/auth"
 import { Form } from "@/shared/components/ui/form"
 import { ErrorAlert } from "@/shared/components/widgets/error-alert"
 import { FieldInputController } from "@/shared/components/widgets/field-input-controller"
@@ -21,10 +21,10 @@ type Props = {
 export const FormSignUp = ({ className }: Props) => {
   const { form, actionErrorState, formAction, isPending } = useFormWithAction({
     action: actions.signUp,
-    getSchemaFn: getSignUpInputSchema,
+    getSchemaFn: getSignUpInsertSchema,
     defaultValues: { name: "", email: "", password: "", confirmPassword: "" },
     persistKey: PersistKeys.FormSignUp,
-    persistFields: ["email", "name"],
+    persistFields: ["name", "email"],
     persistTimeToLive: 1000 * 60 * 60,
     mode: "onChange",
     disableIfPending: true,
@@ -42,7 +42,7 @@ export const FormSignUp = ({ className }: Props) => {
         action={formAction}
         className={cn("grid gap-y-7 md:gap-x-6 lg:gap-x-12", className)}
       >
-        <FieldInputController<SignUpInputSchema>
+        <FieldInputController<SignUpInsertSchema>
           name="name"
           label={t("name")}
           inputProps={{
@@ -52,7 +52,7 @@ export const FormSignUp = ({ className }: Props) => {
           }}
         />
 
-        <FieldInputController<SignUpInputSchema>
+        <FieldInputController<SignUpInsertSchema>
           name="email"
           label={t("email")}
           inputProps={{
@@ -62,7 +62,7 @@ export const FormSignUp = ({ className }: Props) => {
           }}
         />
 
-        <FieldInputController<SignUpInputSchema>
+        <FieldInputController<SignUpInsertSchema>
           name="password"
           label={t("password")}
           inputProps={{
@@ -72,7 +72,7 @@ export const FormSignUp = ({ className }: Props) => {
           }}
         />
 
-        <FieldInputController<SignUpInputSchema>
+        <FieldInputController<SignUpInsertSchema>
           name="confirmPassword"
           label={t("confirmPassword")}
           inputProps={{

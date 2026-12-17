@@ -9,7 +9,7 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from "@/shared/components/ui/empty"
-import { ENV_CLIENT } from "@/shared/env-client"
+import { ENV_CLIENT } from "@/shared/env.client"
 import { AlertCircleIcon, RefreshCcwIcon } from "@/shared/icons"
 import { cn } from "@/shared/utils/cn"
 
@@ -25,7 +25,7 @@ export const ErrorRoot = ({ className, error, retry }: Props) => {
   return (
     <Empty className={cn("w-full max-w-md", className)}>
       <EmptyHeader className="text-center">
-        <div className="flex-center mb-4 size-16 rounded-full bg-destructive/10">
+        <div className="mb-4 u-flex-center size-16 rounded-full bg-destructive/10">
           <AlertCircleIcon className="size-8 text-destructive" />
         </div>
         <EmptyTitle className="text-2xl">{t("title")}</EmptyTitle>
@@ -33,6 +33,7 @@ export const ErrorRoot = ({ className, error, retry }: Props) => {
           {t("description")}
         </EmptyDescription>
       </EmptyHeader>
+
       <EmptyContent>
         <p className="text-center text-base text-muted-foreground">
           {t("content")}
@@ -48,6 +49,7 @@ export const ErrorRoot = ({ className, error, retry }: Props) => {
           </details>
         )}
       </EmptyContent>
+
       <EmptyMedia className="w-full">
         <Button
           className="w-full"

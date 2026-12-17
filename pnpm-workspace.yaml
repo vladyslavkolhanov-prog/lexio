@@ -1,0 +1,10 @@
+allowBuilds:
+  "@parcel/watcher": true
+  "@swc/core": true
+  esbuild: true
+  msw: true
+  sharp: true
+# overrides:
+#   "@types/react": 19.2.10
+#   "@types/react-dom": 19.2.3
+#   "@opentelemetry/semantic-conventions": 1.39.0

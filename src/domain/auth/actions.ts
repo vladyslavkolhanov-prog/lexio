@@ -6,14 +6,14 @@ import { protect } from "@/infrastructure/arcjet"
 import { auth } from "@/infrastructure/auth/auth"
 import * as dal from "@/infrastructure/db/repositories/user.repository"
 import {
-  getForgotPasswordInputSchema,
-  getResetPasswordInputSchema,
-  getSignInInputSchema,
-  getSignUpInputSchema,
+  getForgotPasswordInsertSchema,
+  getResetPasswordInsertSchema,
+  getSignInInsertSchema,
+  getSignUpInsertSchema,
 } from "@/infrastructure/db/validation/auth"
 import { sendEmail } from "@/infrastructure/resend/utils"
 import { PersistKeys, Routes } from "@/shared/constants"
-import { ENV_CLIENT } from "@/shared/env-client"
+import { ENV_CLIENT } from "@/shared/env.client"
 import { AppError, BusinessError } from "@/shared/errors/exceptions"
 import { clearPersistFormData } from "@/shared/utils/clear-persist-form-data"
 import { parseFormData } from "@/shared/utils/parse-form-data"
@@ -23,7 +23,7 @@ import { safeAction, safeFormAction } from "@/shared/utils/safe-action"
 import type { SocialProviders } from "./constants"
 
 export const signUp = safeFormAction(async (_state, formData) => {
-  const data = parseFormData(getSignUpInputSchema(), formData)
+  const data = parseFormData(getSignUpInsertSchema(), formData)
   await protect(data.email)
 
   await auth.api.signUpEmail({
@@ -48,7 +48,7 @@ export const signOut = safeAction(async () => {
 })
 
 export const signIn = safeFormAction(async (_state, formData) => {
-  const data = parseFormData(getSignInInputSchema(), formData)
+  const data = parseFormData(getSignInInsertSchema(), formData)
   await protect()
 
   await auth.api.signInEmail({
@@ -113,7 +113,7 @@ export const resendEmail = safeAction(async (email: string) => {
 })
 
 export const forgotPassword = safeFormAction(async (_state, formData) => {
-  const data = parseFormData(getForgotPasswordInputSchema(), formData)
+  const data = parseFormData(getForgotPasswordInsertSchema(), formData)
   await protect()
 
   await auth.api.requestPasswordReset({
@@ -145,7 +145,7 @@ export const resendForgotPassword = safeAction(async (email: string) => {
 })
 
 export const resetPassword = safeFormAction(async (_actionState, formData) => {
-  const data = parseFormData(getResetPasswordInputSchema(), formData)
+  const data = parseFormData(getResetPasswordInsertSchema(), formData)
   await protect()
 
   if (!data.token) {

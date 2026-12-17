@@ -1,9 +1,10 @@
 import { useEffect, useRef } from "react"
-import { type FieldValues, type UseFormReturn, useWatch } from "react-hook-form"
+
 import Cookie from "js-cookie"
+import { type FieldValues, type UseFormReturn, useWatch } from "react-hook-form"
 
 import type { PersistKeys } from "@/shared/constants"
-import type { PlainObject } from "@/shared/types/global"
+import type { ActionResponse, PlainObject } from "@/shared/types/global"
 import { debounce } from "@/shared/utils/debounce"
 import * as localStorage from "@/shared/utils/local-storage"
 
@@ -12,17 +13,27 @@ type LocalStorageData<TValues> = {
   timestamp: number
 }
 
-type UseFormPersistenceProps<TValues extends FieldValues> = {
-  form: UseFormReturn<TValues>
+type UseFormPersistenceProps<
+  TValues extends FieldValues,
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  TContext = any,
+  TTransformedValues extends FieldValues | undefined = undefined,
+> = {
+  form: UseFormReturn<TValues, TContext, TTransformedValues>
   persistKey?: PersistKeys
   persistFields?: (keyof TValues)[]
   persistDebounceMs?: number
   persistTimeToLive?: number
-  actionStatus?: "init" | "success" | "error"
-  isPending?: boolean
+  actionStatus: ActionResponse<unknown>["status"]
+  isPending: boolean
 }
 
-export function useFormPersistence<TValues extends FieldValues>({
+export function useFormPersistence<
+  TValues extends FieldValues,
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  TContext = any,
+  TTransformedValues extends FieldValues | undefined = undefined,
+>({
   form,
   persistKey,
   persistFields,
@@ -30,7 +41,7 @@ export function useFormPersistence<TValues extends FieldValues>({
   persistTimeToLive,
   actionStatus,
   isPending,
-}: UseFormPersistenceProps<TValues>) {
+}: UseFormPersistenceProps<TValues, TContext, TTransformedValues>) {
   const isLoadedRef = useRef(false)
   const watchedValues = useWatch({
     control: form.control,

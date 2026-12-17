@@ -153,32 +153,38 @@
   }
 }
 
-@layer utilities {
-  .t-h1 {
-    @apply text-2xl font-bold text-foreground;
-  }
-  .t-p-sm {
-    @apply text-sm text-muted-foreground;
-  }
-  .t-p-base {
-    @apply text-base text-muted-foreground;
-  }
-  .t-a {
-    @apply font-semibold text-primary;
-  }
-  .flex-start {
-    @apply flex items-center justify-start;
-  }
-  .flex-center {
-    @apply flex items-center justify-center;
-  }
-  .flex-between {
-    @apply flex items-center justify-between;
-  }
-  .gap-sm {
-    @apply gap-2 sm:gap-4 md:gap-5;
-  }
-  .px-sm {
-    @apply px-2 sm:px-4 md:px-5;
-  }
+@utility u-h1 {
+  @apply text-2xl font-bold text-foreground;
+}
+
+@utility u-p-sm {
+  @apply text-sm text-muted-foreground;
+}
+
+@utility u-p-base {
+  @apply text-base text-muted-foreground;
+}
+
+@utility u-a {
+  @apply font-semibold text-primary;
+}
+
+@utility u-flex-start {
+  @apply flex items-center justify-start;
+}
+
+@utility u-flex-center {
+  @apply flex items-center justify-center;
+}
+
+@utility u-flex-between {
+  @apply flex items-center justify-between;
+}
+
+@utility u-gap-sm {
+  @apply gap-2 sm:gap-4 md:gap-5;
+}
+
+@utility u-px-sm {
+  @apply px-2 sm:px-4 md:px-5;
 }

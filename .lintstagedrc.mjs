@@ -14,6 +14,6 @@ const buildPrettierCommand = (filenames) =>
   `prettier --write ${filenames.map((f) => `"${path.relative(process.cwd(), f)}"`).join(" ")}`
 
 export default {
-  "*.{js,jsx,ts,tsx}": [buildEslintCommand, buildPrettierCommand],
+  "*.{js,mjs,jsx,ts,mts,tsx}": [buildEslintCommand, buildPrettierCommand],
   "*.{json,css,html,md,mdx}": [buildPrettierCommand],
 }

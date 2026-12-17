@@ -30,7 +30,7 @@ export const Header = ({ className }: Props) => {
         className
       )}
     >
-      <div className="gap-sm px-sm container mx-auto grid h-17.5 grid-cols-[1fr_max-content_max-content_max-content] items-center justify-items-start">
+      <div className="container mx-auto grid h-17.5 grid-cols-[1fr_max-content_max-content_max-content] items-center justify-items-start u-gap-sm u-px-sm">
         <Link
           href={Routes.Home}
           variant="wrapper"

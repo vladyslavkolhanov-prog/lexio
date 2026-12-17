@@ -20,7 +20,7 @@ export const getUserInsertSchema = schemaWithIntl((t) =>
   })
 )
 
-export const getSignUpInputSchema = schemaWithIntl((t) =>
+export const getSignUpInsertSchema = schemaWithIntl((t) =>
   getUserInsertSchema(t)
     .pick({ name: true, email: true })
     .extend({
@@ -33,7 +33,7 @@ export const getSignUpInputSchema = schemaWithIntl((t) =>
     })
 )
 
-export const getSignInInputSchema = schemaWithIntl((t) =>
+export const getSignInInsertSchema = schemaWithIntl((t) =>
   getUserInsertSchema(t)
     .pick({ email: true })
     .extend({
@@ -42,11 +42,11 @@ export const getSignInInputSchema = schemaWithIntl((t) =>
     })
 )
 
-export const getForgotPasswordInputSchema = schemaWithIntl((t) =>
+export const getForgotPasswordInsertSchema = schemaWithIntl((t) =>
   getUserInsertSchema(t).pick({ email: true })
 )
 
-export const getResetPasswordInputSchema = schemaWithIntl((t) =>
+export const getResetPasswordInsertSchema = schemaWithIntl((t) =>
   getUserInsertSchema(t)
     .pick({})
     .extend({

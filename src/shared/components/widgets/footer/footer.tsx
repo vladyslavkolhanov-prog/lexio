@@ -1,6 +1,6 @@
 import { useTranslations } from "next-intl"
 
-import { ENV_CLIENT } from "@/shared/env-client"
+import { ENV_CLIENT } from "@/shared/env.client"
 import { cn } from "@/shared/utils/cn"
 
 type Props = {

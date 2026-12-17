@@ -5,8 +5,8 @@ import { nextCookies } from "better-auth/next-js"
 import { dbClient } from "@/infrastructure/db/db-client"
 import { sendEmail } from "@/infrastructure/resend/utils"
 import { Routes } from "@/shared/constants"
-import { ENV } from "@/shared/env"
-import { ENV_CLIENT } from "@/shared/env-client"
+import { ENV_CLIENT } from "@/shared/env.client"
+import { ENV_SERVER } from "@/shared/env.server"
 
 export const auth = betterAuth({
   emailAndPassword: {
@@ -39,6 +39,7 @@ export const auth = betterAuth({
         subject: "emailVerification",
         email: user.email,
         name: user.name,
+        expiresIn: 3,
         url,
       })
     },
@@ -46,14 +47,14 @@ export const auth = betterAuth({
   socialProviders: {
     google: {
       prompt: "select_account",
-      clientId: ENV.GOOGLE_CLIENT_ID,
-      clientSecret: ENV.GOOGLE_CLIENT_SECRET,
+      clientId: ENV_SERVER.GOOGLE_CLIENT_ID,
+      clientSecret: ENV_SERVER.GOOGLE_CLIENT_SECRET,
     },
   },
   session: {
     cookieCache: {
       enabled: true,
-      maxAge: ENV.isDev ? 30 : 60 * 3,
+      maxAge: ENV_SERVER.isDev ? 30 : 60 * 3,
     },
   },
   plugins: [nextCookies()],

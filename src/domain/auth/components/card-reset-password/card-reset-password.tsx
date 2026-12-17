@@ -1,5 +1,5 @@
-import type { ComponentProps } from "react"
 import { getTranslations } from "next-intl/server"
+import type { ComponentProps } from "react"
 
 import { LockIcon } from "@/shared/icons"
 import { cn } from "@/shared/utils/cn"

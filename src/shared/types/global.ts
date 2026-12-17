@@ -1,7 +1,7 @@
-import type { FC, SVGProps } from "react"
 import type { APIError } from "better-auth"
 import type { LucideIcon } from "lucide-react"
 import type { Locale } from "next-intl"
+import type { FC, SVGProps } from "react"
 
 import { type BusinessErrorCodes } from "@/shared/errors/definitions"
 
@@ -51,9 +51,8 @@ export type LayoutProps<TParams extends PlainObject | undefined = undefined> = {
 
 export type PageProps<
   TParams extends PlainObject | undefined = undefined,
-  TSearchParams extends
-    | PlainObject<string | string[] | undefined>
-    | undefined = undefined,
+  TSearchParams extends PlainObject<string | string[] | undefined> | undefined =
+    undefined,
 > = {
   params: Promise<ParamsWithLocale<TParams>>
   searchParams: TSearchParams extends undefined ? never : Promise<TSearchParams>

@@ -7,7 +7,7 @@ import arcjet, {
 } from "@arcjet/next"
 
 import { auth } from "@/infrastructure/auth/auth"
-import { ENV } from "@/shared/env"
+import { ENV_SERVER } from "@/shared/env.server"
 import { AppError, BusinessError } from "@/shared/errors/exceptions"
 
 const baseRules = [
@@ -19,7 +19,7 @@ const baseRules = [
 ]
 
 const ajSignup = arcjet({
-  key: ENV.ARCJET_KEY,
+  key: ENV_SERVER.ARCJET_KEY,
   characteristics: ["userIdorIp"],
   rules: [
     ...baseRules,
@@ -32,7 +32,7 @@ const ajSignup = arcjet({
 })
 
 const ajGeneral = arcjet({
-  key: ENV.ARCJET_KEY,
+  key: ENV_SERVER.ARCJET_KEY,
   characteristics: ["userIdorIp"],
   rules: [
     ...baseRules,

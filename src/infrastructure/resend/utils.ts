@@ -1,42 +1,69 @@
-import type { Messages } from "next-intl"
 import { getLocale, getTranslations } from "next-intl/server"
+import type { JSX } from "react"
 import { Resend } from "resend"
 
-import { ENV } from "@/shared/env"
-import { ENV_CLIENT } from "@/shared/env-client"
+import { ENV_CLIENT } from "@/shared/env.client"
+import { ENV_SERVER } from "@/shared/env.server"
+import { AppError } from "@/shared/errors/exceptions"
 
 import EmailAlreadyRegistered from "./emails/email-already-registered"
 import EmailResetPassword from "./emails/email-reset-password"
 import { EmailVerification } from "./emails/email-verification"
 
-const resend = new Resend(ENV.RESEND_API_KEY)
+type SendEmailProps =
+  | {
+      email: string
+      subject: "emailVerification"
+      name: string
+      url: string
+      expiresIn: number
+    }
+  | {
+      email: string
+      subject: "emailAlreadyRegistered" | "emailResetPassword"
+      name: string
+      url: string
+    }
 
-const TEMPLATES = {
-  emailVerification: EmailVerification,
-  emailAlreadyRegistered: EmailAlreadyRegistered,
-  emailResetPassword: EmailResetPassword,
-} satisfies Record<keyof Messages["email"], unknown>
+const resend = new Resend(ENV_SERVER.RESEND_API_KEY)
 
-export async function sendEmail({
-  email,
-  subject,
-  name,
-  url,
-}: {
-  name: string
-  subject: keyof Messages["email"]
-  email: string
-  url: string
-}) {
+export async function sendEmail(props: SendEmailProps) {
+  const { email, name, subject, url } = props
   const locale = await getLocale()
-  const t = await getTranslations(`email.${subject}`)
+  const t = await getTranslations(`email.${props.subject}`)
 
-  const EmailComponent = TEMPLATES[subject]
+  let react: Promise<JSX.Element>
+  switch (subject) {
+    case "emailVerification":
+      react = EmailVerification({
+        name,
+        url,
+        locale,
+        expiresIn: props.expiresIn,
+      })
+      break
+    case "emailAlreadyRegistered":
+      react = EmailAlreadyRegistered({
+        name,
+        url,
+        locale,
+      })
+      break
+    case "emailResetPassword":
+      react = EmailResetPassword({
+        name,
+        url,
+        locale,
+      })
+      break
+    default:
+      throw new AppError("EMAIL_TEMPLATE_NOT_FOUND")
+  }
 
   await resend.emails.send({
-    from: `${ENV_CLIENT.APP_NAME} ${ENV.RESEND_DOMAIN}`,
+    from: `${ENV_CLIENT.APP_NAME} ${ENV_SERVER.RESEND_DOMAIN}`,
     to: [email],
     subject: t("subject"),
-    react: EmailComponent({ name, url, locale }),
+    react,
   })
 }

@@ -4,7 +4,7 @@ import { hasLocale, NextIntlClientProvider } from "next-intl"
 
 import { routing } from "@/infrastructure/i18n/routing"
 import { Toaster } from "@/shared/components/ui/sooner"
-import { ENV_CLIENT } from "@/shared/env-client"
+import { ENV_CLIENT } from "@/shared/env.client"
 import { domine, geistMono, geistSans } from "@/shared/fonts"
 import { ThemeProvider } from "@/shared/providers/theme-provider"
 import type { LayoutProps } from "@/shared/types/global"

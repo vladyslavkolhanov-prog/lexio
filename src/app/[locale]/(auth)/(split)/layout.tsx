@@ -25,7 +25,7 @@ export default async function SplitLayout({ children }: LayoutProps) {
 
           <Logo className="mb-4 h-10 w-40" />
 
-          <p className="t-p-base leading-relaxed">{t("subLogo")}</p>
+          <p className="u-p-base leading-relaxed">{t("subLogo")}</p>
 
           {/* Decorative shapes */}
           <div className="absolute top-16 left-16 size-20 rounded-full bg-primary/15" />

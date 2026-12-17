@@ -1,6 +1,7 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useSyncExternalStore } from "react"
+
 import { useTranslations } from "next-intl"
 import { useTheme } from "next-themes"
 
@@ -23,14 +24,14 @@ type Props = {
 }
 
 export const ThemeToggle = ({ className }: Props) => {
-  const [mounted, setMounted] = useState(false)
+  const mounted = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false
+  )
   const { theme, setTheme } = useTheme()
 
   const t = useTranslations("themeToggle")
-
-  useEffect(() => {
-    setMounted(true)
-  }, [])
 
   if (!mounted) {
     return <button className="size-0" />

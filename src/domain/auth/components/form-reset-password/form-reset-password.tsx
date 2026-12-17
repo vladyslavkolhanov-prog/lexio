@@ -3,7 +3,7 @@
 import { useTranslations } from "next-intl"
 
 import type { ResetPasswordInsertSchema } from "@/infrastructure/db/types"
-import { getResetPasswordInputSchema } from "@/infrastructure/db/validation/auth"
+import { getResetPasswordInsertSchema } from "@/infrastructure/db/validation/auth"
 import { Form } from "@/shared/components/ui/form"
 import { ErrorAlert } from "@/shared/components/widgets/error-alert"
 import { FieldInputController } from "@/shared/components/widgets/field-input-controller"
@@ -22,7 +22,7 @@ type Props = {
 export const FormResetPassword = ({ className, token }: Props) => {
   const { form, actionErrorState, formAction, isPending } = useFormWithAction({
     action: actions.resetPassword,
-    getSchemaFn: getResetPasswordInputSchema,
+    getSchemaFn: getResetPasswordInsertSchema,
     defaultValues: { password: "", confirmPassword: "", token: token ?? "" },
     mode: "onChange",
     disableIfPending: true,

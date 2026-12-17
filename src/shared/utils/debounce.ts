@@ -19,5 +19,5 @@ export const debounce = <Args extends unknown[]>(
     }
   }
 
-  return debounced as ((...args: Args) => void) & { cancel: () => void }
+  return debounced
 }

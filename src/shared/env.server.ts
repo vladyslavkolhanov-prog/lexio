@@ -1,6 +1,7 @@
+import { z } from "zod"
+
 import { getEnvDataOrThrowError } from "@/shared/utils/get-env-data-or-throw-error"
 import { zStringRequired } from "@/shared/utils/zod"
-import { z } from "zod"
 
 const envSchema = z
   .object({
@@ -12,7 +13,7 @@ const envSchema = z
     GOOGLE_CLIENT_SECRET: zStringRequired(),
     RESEND_API_KEY: zStringRequired(),
     RESEND_DOMAIN: zStringRequired(),
-    DATABASE_URL: z.url().trim().min(1),
+    DATABASE_URL: z.url().trim(),
     DB_DRIVER: z.enum(["pg", "neon"]).default("pg"),
   })
   .transform((env) => ({
@@ -24,4 +25,4 @@ const envSchema = z
 
 const parsedEnvSchema = envSchema.safeParse(process.env)
 
-export const ENV = getEnvDataOrThrowError(parsedEnvSchema)
+export const ENV_SERVER = getEnvDataOrThrowError(parsedEnvSchema)

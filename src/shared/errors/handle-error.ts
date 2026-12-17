@@ -5,8 +5,8 @@ import { getTranslations } from "next-intl/server"
 import type { AvailableFormFields } from "@/infrastructure/db/types"
 import type { ServerError } from "@/shared/types/global"
 
-import { AppError, BusinessError } from "./exceptions"
 import { isZodFlattenErrorDetails } from "../types/guards"
+import { AppError, BusinessError } from "./exceptions"
 
 export const handleError = async (
   error: unknown

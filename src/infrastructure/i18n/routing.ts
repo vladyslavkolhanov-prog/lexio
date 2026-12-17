@@ -1,4 +1,5 @@
 import { defineRouting } from "next-intl/routing"
+
 import { DefaultLocale, Locales } from "./constants"
 
 export const routing = defineRouting({

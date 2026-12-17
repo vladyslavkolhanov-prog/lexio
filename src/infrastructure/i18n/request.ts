@@ -3,6 +3,20 @@ import { getRequestConfig } from "next-intl/server"
 
 import { routing } from "./routing"
 
+const messageLoaders = {
+  en: async () => ({
+    ...(await import("./messages/domain/auth/en.json")).default,
+    ...(await import("./messages/shared/common/en.json")).default,
+    ...(await import("./messages/shared/components/en.json")).default,
+  }),
+
+  uk: async () => ({
+    ...(await import("./messages/domain/auth/uk.json")).default,
+    ...(await import("./messages/shared/common/uk.json")).default,
+    ...(await import("./messages/shared/components/uk.json")).default,
+  }),
+}
+
 export default getRequestConfig(async ({ requestLocale }) => {
   const requested = await requestLocale
 
@@ -12,11 +26,6 @@ export default getRequestConfig(async ({ requestLocale }) => {
 
   return {
     locale,
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-assignment
-    messages: {
-      ...(await import(`./messages/domain/auth/${locale}.json`)).default,
-      ...(await import(`./messages/shared/common/${locale}.json`)).default,
-      ...(await import(`./messages/shared/components/${locale}.json`)).default,
-    },
+    messages: await messageLoaders[locale](),
   }
 })

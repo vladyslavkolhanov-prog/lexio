@@ -34,41 +34,41 @@ export const EmailResetPassword = async ({ name, url, locale }: Props) => {
       <Tailwind>
         <Body className="bg-[#f6f9fc] font-sans">
           <Container className="mx-auto mt-0 mb-16 max-w-140 rounded-lg border border-solid border-[#e6ebf1] bg-white px-5 py-10">
-            <Heading className="pt-4.25 text-[24px] leading-[1.3] font-normal tracking-[-0.5px] text-[#484848]">
+            <Heading className="pt-4.25 text-2xl font-normal tracking-[-0.5px] text-[#484848]">
               {t("heading", { name })}
             </Heading>
 
-            <Text className="mb-3.75 text-[15px] leading-[1.4] text-[#3c4149]">
+            <Text className="mb-3.75 text-sm text-[#3c4149]">
               {t("paragraphMain")}
             </Text>
 
             <Section className="my-8 text-center">
               <Button
-                className="text-4 block rounded-[5px] bg-black px-6 py-3 text-center font-semibold text-white no-underline"
+                className="block rounded-[5px] bg-black px-6 py-3 text-center text-base font-semibold text-white no-underline"
                 href={url}
               >
                 {t("button")}
               </Button>
             </Section>
 
-            <Text className="mb-3.75 text-[15px] leading-[1.4] text-[#3c4149]">
+            <Text className="mb-3.75 text-sm text-[#3c4149]">
               {t("paragraphDescription")}
             </Text>
 
             <Hr className="my-5 border-[#e6ebf1]" />
 
-            <Text className="text-[12px] leading-4 text-[#8898aa]">
+            <Text className="text-xs text-[#8898aa]">
               {t("footer")}
               <br />
               <Link
                 href={url}
-                className="text-[12px] text-[#b4becc]"
+                className="text-xs text-[#b4becc]"
               >
                 {url}
               </Link>
             </Text>
 
-            <Text className="text-[12px] leading-4 text-[#8898aa]">
+            <Text className="text-xs text-[#8898aa]">
               © {new Date().getFullYear()} LEXIO. {t("footer-copyright")}
             </Text>
           </Container>

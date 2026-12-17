@@ -1,6 +1,9 @@
 "use client"
 
 import React from "react"
+
+import type * as LabelPrimitive from "@radix-ui/react-label"
+import { Slot } from "@radix-ui/react-slot"
 import {
   Controller,
   type ControllerProps,
@@ -10,8 +13,6 @@ import {
   useFormContext,
   useFormState,
 } from "react-hook-form"
-import type * as LabelPrimitive from "@radix-ui/react-label"
-import { Slot } from "@radix-ui/react-slot"
 
 import { Label } from "@/shared/components/ui/label/label"
 import { cn } from "@/shared/utils/cn"

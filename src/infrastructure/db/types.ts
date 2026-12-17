@@ -1,27 +1,27 @@
 import type z from "zod"
 
 import type {
-  getForgotPasswordInputSchema,
-  getResetPasswordInputSchema,
-  getSignInInputSchema,
-  getSignUpInputSchema,
+  getForgotPasswordInsertSchema,
+  getResetPasswordInsertSchema,
+  getSignInInsertSchema,
+  getSignUpInsertSchema,
 } from "./validation/auth"
 import type { getWordInsertSchema } from "./validation/words"
 
-export type SignUpInputSchema = z.infer<
-  Awaited<ReturnType<typeof getSignUpInputSchema>>
+export type SignUpInsertSchema = z.infer<
+  Awaited<ReturnType<typeof getSignUpInsertSchema>>
 >
 
-export type SignInInputSchema = z.infer<
-  Awaited<ReturnType<typeof getSignInInputSchema>>
+export type SignInInsertSchema = z.infer<
+  Awaited<ReturnType<typeof getSignInInsertSchema>>
 >
 
-export type ForgotPasswordInputSchema = z.infer<
-  Awaited<ReturnType<typeof getForgotPasswordInputSchema>>
+export type ForgotPasswordInsertSchema = z.infer<
+  Awaited<ReturnType<typeof getForgotPasswordInsertSchema>>
 >
 
 export type ResetPasswordInsertSchema = z.infer<
-  Awaited<ReturnType<typeof getResetPasswordInputSchema>>
+  Awaited<ReturnType<typeof getResetPasswordInsertSchema>>
 >
 
 export type WordInsertSchema = z.infer<
@@ -29,9 +29,9 @@ export type WordInsertSchema = z.infer<
 >
 
 export type AvailableFormFields =
-  | keyof SignUpInputSchema
-  | keyof SignInInputSchema
-  | keyof ForgotPasswordInputSchema
+  | keyof SignUpInsertSchema
+  | keyof SignInInsertSchema
+  | keyof ForgotPasswordInsertSchema
   | keyof ResetPasswordInsertSchema
   | keyof WordInsertSchema
   | "root"
