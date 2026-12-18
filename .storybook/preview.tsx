@@ -1,12 +1,15 @@
-import type { Preview } from "@storybook/nextjs-vite"
+import addonA11y from "@storybook/addon-a11y"
+import addonDocs from "@storybook/addon-docs"
+import { definePreview } from "@storybook/nextjs-vite"
 
 import { DefaultLocale, Locales } from "@/infrastructure/i18n/constants"
-import { WithIntl } from "@/infrastructure/storybook/decorators/with-i18n"
-import { WithTheme } from "@/infrastructure/storybook/decorators/with-theme"
+import { WithIntl } from "@/storybook/decorators/with-i18n"
+import { WithTheme } from "@/storybook/decorators/with-theme"
 
 import "@/shared/styles/globals.css"
 
-const preview: Preview = {
+export default definePreview({
+  addons: [addonA11y(), addonDocs()],
   globalTypes: {
     locale: {
       description: "Internationalization locale",
@@ -56,6 +59,4 @@ const preview: Preview = {
     tags: ["autodocs"],
   },
   decorators: [WithIntl, WithTheme],
-}
-
-export default preview
+})

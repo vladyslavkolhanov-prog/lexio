@@ -1,8 +1,8 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite"
+import preview from "@/storybook/preview"
 
 import { Button, ButtonSizes, ButtonVariants } from "./button"
 
-const meta = {
+const meta = preview.meta({
   title: "ui/button",
   component: Button,
   tags: ["autodocs"],
@@ -33,11 +33,10 @@ const meta = {
     size: "default",
     children: "Button",
   },
-} satisfies Meta<typeof Button>
+})
 
 export default meta
-type Story = StoryObj<typeof meta>
 
-export const Default: Story = {
+export const Default = meta.story({
   args: {},
-}
+})

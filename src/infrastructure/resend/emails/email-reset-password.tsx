@@ -1,3 +1,4 @@
+import { createTranslator, type Locale } from "next-intl"
 import {
   Body,
   Button,
@@ -11,8 +12,7 @@ import {
   Section,
   Tailwind,
   Text,
-} from "@react-email/components"
-import { createTranslator, type Locale } from "next-intl"
+} from "react-email"
 
 interface Props {
   name: string

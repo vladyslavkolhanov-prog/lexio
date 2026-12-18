@@ -1,6 +1,7 @@
 "use client"
 
 import { Separator as SeparatorPrimitive } from "@base-ui/react/separator"
+import type { ComponentProps } from "react"
 
 import { cn } from "@/shared/utils/cn"
 
@@ -26,7 +27,7 @@ function SeparatorWithLabel({
   children,
   className,
   ...props
-}: SeparatorPrimitive.Props) {
+}: ComponentProps<"div">) {
   return (
     <div
       className={cn("flex items-center gap-3", className)}

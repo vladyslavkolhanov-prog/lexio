@@ -1,13 +1,12 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite"
-
 import type { SocialProviders } from "@/domain/auth/constants"
 import { ButtonSizes, ButtonVariants } from "@/shared/components/ui/button"
+import preview from "@/storybook/preview"
 
 import { ButtonOauth } from "./button-oauth"
 
 const providers = ["google"] satisfies SocialProviders[]
 
-const meta = {
+const meta = preview.meta({
   title: "domain/auth/button-oauth",
   component: ButtonOauth,
   tags: ["autodocs"],
@@ -42,13 +41,12 @@ const meta = {
     variant: "outline",
     size: "xxl",
   },
-} satisfies Meta<typeof ButtonOauth>
+})
 
 export default meta
-type Story = StoryObj<typeof meta>
 
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     provider: "google",
   },
-}
+})

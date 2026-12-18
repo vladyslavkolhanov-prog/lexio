@@ -24,6 +24,7 @@
     "paths": {
       "@/*": ["./src/*"],
       "@/public/*": ["./public/*"],
+      "@/storybook/*": ["./.storybook/*"],
       "#auth/actions": ["./src/domain/auth/actions"]
     }
   },

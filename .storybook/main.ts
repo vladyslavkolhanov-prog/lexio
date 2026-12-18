@@ -1,7 +1,7 @@
-import type { StorybookConfig } from "@storybook/nextjs-vite"
+import { defineMain } from "@storybook/nextjs-vite/node"
 import svgr from "vite-plugin-svgr"
 
-const config: StorybookConfig = {
+export default defineMain({
   stories: ["../src/**/*.mdx", "../src/**/*.stories.@(js|jsx|mjs|ts|tsx)"],
   addons: [
     "@chromatic-com/storybook",
@@ -24,5 +24,4 @@ const config: StorybookConfig = {
     config.plugins?.push(svgr())
     return config
   },
-}
-export default config
+})

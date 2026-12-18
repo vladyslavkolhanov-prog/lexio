@@ -1,8 +1,9 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite"
+import { withWidth } from "@/storybook/decorators/with-width"
+import preview from "@/storybook/preview"
 
 import { FormSignIn } from "./form-sign-in"
 
-const meta = {
+const meta = preview.meta({
   title: "domain/auth/form-sign-in",
   component: FormSignIn,
   tags: ["autodocs"],
@@ -17,14 +18,13 @@ const meta = {
       },
     },
   },
-} satisfies Meta<typeof FormSignIn>
+})
 
 export default meta
-type Story = StoryObj<typeof meta>
 
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     email: "",
   },
-  decorators: [],
-}
+  decorators: [withWidth("350px")],
+})

@@ -2,12 +2,14 @@ import { fileURLToPath, URL } from "node:url"
 
 import js from "@eslint/js"
 import next from "@next/eslint-plugin-next"
+import vitest from "@vitest/eslint-plugin"
 import { defineConfig, globalIgnores, includeIgnoreFile } from "eslint/config"
 import prettier from "eslint-config-prettier/flat"
 import jsxA11y from "eslint-plugin-jsx-a11y"
 import react from "eslint-plugin-react"
 import reactHooks from "eslint-plugin-react-hooks"
 import importSort from "eslint-plugin-simple-import-sort"
+import storybook from "eslint-plugin-storybook"
 import tailwindcss from "eslint-plugin-tailwindcss"
 import ts from "typescript-eslint"
 
@@ -15,7 +17,13 @@ const gitignorePath = fileURLToPath(new URL(".gitignore", import.meta.url))
 
 export default defineConfig([
   includeIgnoreFile(gitignorePath, { gitignoreResolution: true }),
-  globalIgnores([".next/**", "out/**", "build/**", "next-env.d.ts"]),
+  globalIgnores([
+    ".next/**",
+    "out/**",
+    "build/**",
+    "next-env.d.ts",
+    "!.storybook",
+  ]),
   {
     files: ["**/*.{ts,mts,tsx}"],
     languageOptions: {
@@ -135,6 +143,16 @@ export default defineConfig([
     files: ["**/*.{jsx,tsx}"],
     plugins: { jsxA11y },
     extends: [jsxA11y.flatConfigs.recommended],
+  },
+  {
+    files: ["**/*.stories.{jsx,tsx}"],
+    plugins: { storybook },
+    extends: [storybook.configs["flat/recommended"]],
+  },
+  {
+    files: ["**/*.{test,spec}.{jsx,tsx}"],
+    plugins: { vitest },
+    extends: [vitest.configs.recommended],
   },
   {
     files: ["**/*.{jsx,tsx}"],
