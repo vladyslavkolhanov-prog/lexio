@@ -36,6 +36,15 @@ const meta = preview.meta({
         },
       },
     },
+    render: {
+      table: { disable: true },
+    },
+    focusableWhenDisabled: {
+      table: { disable: true },
+    },
+    nativeButton: {
+      table: { disable: true },
+    },
   },
   args: {
     variant: "outline",

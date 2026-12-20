@@ -49,6 +49,7 @@ export default definePreview({
         color: /(background|color)$/i,
         date: /Date$/i,
       },
+      exclude: /^(className|style|children)$/,
     },
     docs: {
       toc: true,

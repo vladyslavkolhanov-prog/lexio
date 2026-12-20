@@ -27,12 +27,12 @@
     "db:studio": "NODE_ENV=development drizzle-kit studio --port 5433 --verbose",
     "docker:up": "docker compose --env-file ./.env.development.local up -d && sleep 5 && NODE_ENV=development drizzle-kit migrate && tsx --env-file=./.env.development.local ./src/infrastructure/db/seed",
     "docker:down": "docker compose --env-file ./.env.development.local down",
-    "prepare": "husky",
     "email:build": "email build --dir src/infrastructure/resend/emails --packageManager pnpm",
     "email:dev": "email dev --dir src/infrastructure/resend/emails --port 3100",
     "email:export": "email export --dir src/infrastructure/resend/emails --outDir src/infrastructure/resend/out",
-    "storybook": "storybook dev -p 6006",
-    "storybook:build": "storybook build"
+    "storybook": "storybook dev -p 6006 --open",
+    "storybook:build": "storybook build",
+    "prepare": "husky"
   },
   "dependencies": {
     "@arcjet/inspect": "^1.17.0",

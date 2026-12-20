@@ -39,7 +39,6 @@ export const FormSignIn = ({ className, email }: Props) => {
   useEffect(() => {
     if (email) {
       form.setValue("email", email)
-      form.setFocus("password")
     }
   }, [email, form])
 
@@ -68,6 +67,7 @@ export const FormSignIn = ({ className, email }: Props) => {
           label={t("password")}
           inputProps={{
             autoComplete: "currentPassword",
+            autoFocus: !!email,
             placeholder: t("placeholders.password"),
             type: "password",
           }}
