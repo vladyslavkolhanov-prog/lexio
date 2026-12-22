@@ -5,7 +5,7 @@ import { useSyncExternalStore } from "react"
 import { useTranslations } from "next-intl"
 import { useTheme } from "next-themes"
 
-import { Button } from "@/shared/components/ui/button"
+import { Button, ButtonSkeleton } from "@/shared/components/ui/button"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -34,7 +34,15 @@ export const ThemeToggle = ({ className }: Props) => {
   const t = useTranslations("themeToggle")
 
   if (!mounted) {
-    return <button className="size-0" />
+    return (
+      <ButtonSkeleton
+        size="icon-xs"
+        className={cn(
+          "focus-visible:ring-0 focus-visible:ring-offset-0",
+          className
+        )}
+      />
+    )
   }
 
   return (

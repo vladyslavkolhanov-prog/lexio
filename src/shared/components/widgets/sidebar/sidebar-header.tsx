@@ -22,7 +22,7 @@ export const SidebarHeader = ({ className, isCollapsed }: Props) => {
         )}
       >
         <Logo
-          className={cn(!isCollapsed && "aspect-auto w-26")}
+          className={cn(!isCollapsed && "w-auto")}
           asSmall={isCollapsed}
         />
       </div>

@@ -18,7 +18,7 @@ export const Logo = ({ asSmall, className }: Props) => {
         placeholder="blur"
         alt=""
         className={cn(
-          "block h-7.5 w-30 dark:hidden",
+          "block h-7.5 w-auto dark:hidden",
           asSmall && "h-9",
           className
         )}
@@ -28,7 +28,7 @@ export const Logo = ({ asSmall, className }: Props) => {
         placeholder="blur"
         alt=""
         className={cn(
-          "hidden h-7.5 w-30 dark:block",
+          "hidden h-7.5 w-auto dark:block",
           asSmall && "h-9",
           className
         )}

@@ -1,4 +1,4 @@
-export { default as DashboardIcon } from "./assets/dashboard.svg"
+export { default as DashboardIcon } from "./assets/dashboard.svg?react"
 export { default as DictionaryIcon } from "./assets/dictionary.svg?react"
 export { default as GamesIcon } from "./assets/games.svg?react"
 export { default as GoogleIcon } from "./assets/google.svg?react"

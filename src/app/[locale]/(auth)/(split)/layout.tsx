@@ -23,7 +23,7 @@ export default async function SplitLayout({ children }: LayoutProps) {
             alt=""
           />
 
-          <Logo className="mb-4 h-10 w-40" />
+          <Logo className="mb-4 h-10 w-auto" />
 
           <p className="u-p-base leading-relaxed">{t("subLogo")}</p>
 

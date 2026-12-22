@@ -96,7 +96,7 @@ export default defineConfig([
     plugins: { react },
     settings: {
       react: {
-        version: "19.2.4",
+        version: "19.3.1",
       },
     },
     extends: [
